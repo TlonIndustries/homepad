@@ -14,14 +14,22 @@ Select **Living room** and pause the video. Switch to **Office**, turn the TV on
 
 The demo uses fictional rooms. It doesn't search your Wi-Fi, connect to devices or store your settings. Reload to reset it.
 
-This repository currently contains the website, interactive preview and tests. **There is no Android installer yet.**
+## Android 0.1.0 · Developer preview
+
+[Build HomePad for Android 9+](android/README.md) with the included Gradle wrapper. This is a source preview, not a public installer.
+
+The app starts empty. Connect to your home Wi-Fi and tap **Find my TV** to choose a compatible UPnP MediaRenderer. Name its room, start media on the device and try playback or volume controls. **Choose apps** lets you pick shortcuts on your phone or tablet even without a TV.
+
+The browser demo and animation show the design direction. Power, live titles, TV app launching, widgets and reading are not in this Android build. Testing so far uses simulated renderers, not physical TVs.
 
 ## Roadmap
 
 - [x] Browser demo with independent playback, volume and power for each room.
-- [ ] Find compatible TVs on the local network, let users select one and support on-screen pairing where required.
-- [ ] Name rooms, reconnect to approved devices and show what’s playing when the TV makes that information available.
-- [ ] Choose and arrange Android app shortcuts separately from TV apps.
+- [x] Discover compatible UPnP devices over Wi-Fi, save rooms and reconnect on request.
+- [x] Play, pause, stop and adjust volume when the renderer supports those controls.
+- [x] Choose and arrange installed Android app shortcuts.
+- [ ] Expand device support, including on-screen pairing, wake and TV app launching.
+- [ ] Show what’s playing when the TV makes that information available.
 - [ ] Add a resizable Android home-screen widget.
 - [ ] Read local books with chapter navigation, bookmarks and progress for each reader.
 - [ ] Test supported models and publish a compatibility guide before the Android beta.

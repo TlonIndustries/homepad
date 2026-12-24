@@ -1,0 +1,16 @@
+<resources>
+    <color name="paper">#151416</color>
+    <color name="card">#211F22</color>
+    <color name="ink">#FFF5EB</color>
+    <color name="muted">#CAC0BB</color>
+    <color name="line">#453D39</color>
+    <color name="signal">#FF995B</color>
+    <color name="spot">#37261E</color>
+    <style name="HomePad" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:navigationBarColor">@color/paper</item>
+        <item name="android:statusBarColor">@color/paper</item>
+        <item name="android:windowBackground">@color/paper</item>
+        <item name="android:colorAccent">@color/signal</item>
+        <item name="android:fontFamily">@font/manrope</item>
+    </style>
+</resources>
