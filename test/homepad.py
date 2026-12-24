@@ -15,6 +15,13 @@ with sync_playwright() as pw:
         p.on("request", lambda r: errors.append(r.url) if r.url.startswith(("http:", "https:")) else None)
         p.goto(page)
         p.evaluate("document.fonts.ready")
+        clip = p.locator("#walkthrough")
+        expect(clip).to_be_in_viewport()
+        assert clip.evaluate("v => v.paused && v.muted && v.controls && v.playsInline && v.loop")
+        if clip.evaluate("v => !!v.canPlayType('video/mp4; codecs=\"avc1.640028\"')"):
+            clip.evaluate("v => v.play()")
+            p.wait_for_function("document.querySelector('video').currentTime > 0")
+            assert clip.evaluate("v => {v.pause(); return v.videoWidth === 1440 && v.duration === 12}")
         if len(sys.argv) > 1:
             p.screenshot(path=Path(sys.argv[1]) / f"homepad-{width}.png")
         assert p.evaluate("document.documentElement.scrollWidth <= innerWidth"), width

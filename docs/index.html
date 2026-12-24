@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Try HomePad, a preview of a room-by-room TV remote, app launcher and reader for Android phones and tablets.">
+  <meta name="description" content="Meet HomePad, a universal smart TV remote in development for Android. Watch it in action and try a remote with three sample rooms.">
   <meta name="theme-color" content="#fff7ee">
   <title>HomePad — One remote for every room</title>
   <link rel="canonical" href="https://tlonindustries.github.io/homepad/">
   <meta property="og:title" content="HomePad — One remote for every room">
   <meta property="og:description" content="Test the interactive Android remote preview with three sample rooms. No TV required.">
-  <meta property="og:image" content="https://tlonindustries.github.io/homepad/images/homepad.png">
+  <meta property="og:image" content="https://tlonindustries.github.io/homepad/images/watch.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="homepad.css">
   <link rel="icon" href="images/homepad.svg">
@@ -25,13 +25,29 @@
 <main class="wrap">
   <div class="hero">
     <div>
-      <p class="label">Android · Product preview</p>
+      <p class="label">Universal smart TV remote · Android</p>
       <h1>One remote.<br><em>Every room.</em></h1>
-      <p class="intro">See what’s playing in the living room. Pause the bedroom TV. Pick up your book. All from one phone or tablet.</p>
-      <a class="pill solid" href="#setup">How it works <span aria-hidden="true">↓</span></a>
-      <a class="text-link" href="#availability">Release plans</a>
+      <p class="intro">Pause a movie from the sofa. Turn up the sound without hunting for the remote. HomePad brings the TVs on your home Wi-Fi together on your phone or tablet.</p>
+      <a class="pill solid" href="#demo">Try the remote <span aria-hidden="true">↓</span></a>
+      <a class="text-link" href="#availability">Android preview</a>
     </div>
-    <section id="demo" aria-label="Simulated TV remote">
+    <figure class="film">
+      <video id="walkthrough" width="1440" height="900" controls muted loop playsinline preload="metadata" poster="images/watch.webp" aria-label="Silent animation: a viewer uses HomePad to pause and resume a film on the living room TV, then raises the volume from 32 to 36.">
+        <source src="homepad.mp4" type="video/mp4">
+        A viewer pauses and resumes a film, then raises the TV volume from their phone.
+      </video>
+      <figcaption>HomePad in the living room · Animated preview · 12 sec</figcaption>
+    </figure>
+  </div>
+
+  <section class="section tour" id="demo" aria-label="Simulated TV remote">
+    <div>
+      <p class="label">Interactive demo</p>
+      <h2>Three rooms. Your turn.</h2>
+      <p class="intro">Pause the living room, switch to the office and turn on its TV. Come back and your movie is still right where you left it.</p>
+      <a class="text-link" href="#setup">How setup works ↓</a>
+    </div>
+    <div>
       <div class="device">
         <div class="rooms" role="group" aria-label="Choose a sample room">
           <button aria-pressed="true">Living room<small>Alpine Afterglow</small></button>
@@ -58,8 +74,8 @@
       </div>
       <p class="hint">Try switching rooms. This demo uses sample TVs.</p>
       <noscript>Enable JavaScript to use the demo.</noscript>
-    </section>
-  </div>
+    </div>
+  </section>
 
   <section id="inside" class="section">
     <p class="label">Inside HomePad</p>
@@ -89,11 +105,11 @@
   </section>
   <section class="band" id="availability">
     <div><p class="label">In development</p><h2>When can I get HomePad?</h2></div>
-    <p>HomePad is in development for Android phones and tablets. Samsung and LG webOS TVs are our first targets. There’s no installer or release date yet. <a href="https://github.com/TlonIndustries/homepad#roadmap">Follow the roadmap on GitHub.</a></p>
+    <p>We’re building HomePad for Android phones and tablets. The video and demo preview the experience. There’s no public installer yet. <a href="https://github.com/TlonIndustries/homepad#roadmap">Follow the Android build on GitHub.</a></p>
   </section>
   <section class="section" id="questions">
     <h2>Questions</h2>
-    <details><summary>Will it work with every TV?</summary><p>No. Your TV has to support a compatible network remote. Power, playback, volume and app launching vary by model and firmware.</p></details>
+    <details><summary>Which smart TVs can I use?</summary><p>HomePad is designed to work across brands. Your TV needs to offer compatible controls on your home network. Some TVs require approval on screen or a separate setting to wake from standby. Available buttons depend on the model and the app playing your video.</p></details>
     <details><summary>Why might I see an app instead of a show?</summary><p>Some streaming services share a title and playback position. Others only identify the app. An HDMI input may only report its name.</p></details>
     <details><summary>Does the demo connect to my home?</summary><p>No. The rooms here are fictional. The demo runs in your browser, never looks for devices and resets when you reload.</p></details>
     <details><summary>Will I need a computer?</summary><p>The plan is for the remote, launcher and local books to work on Android without a server. A shared home library will be optional.</p></details>

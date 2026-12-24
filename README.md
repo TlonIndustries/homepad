@@ -1,10 +1,12 @@
 # HomePad — one remote for every room
 
-HomePad is a TV remote, app launcher and book reader in development for Android phones and tablets.
+HomePad is a universal smart TV remote, app launcher and book reader in development for Android phones and tablets. The goal is one remote across brands. Each TV must expose compatible controls on your home network.
 
 **[Try the interactive demo](https://tlonindustries.github.io/homepad/#demo)** · [Explore features](https://tlonindustries.github.io/homepad/#inside) · [Suggest a device](https://github.com/TlonIndustries/homepad/issues)
 
-[![HomePad preview with three rooms and a working playback simulation](docs/images/homepad.png)](https://tlonindustries.github.io/homepad/)
+[![Watch a viewer pause, resume and adjust volume with HomePad](docs/images/watch.webp)](https://tlonindustries.github.io/homepad/#walkthrough)
+
+[Watch the 12-second animated walkthrough](https://tlonindustries.github.io/homepad/homepad.mp4) · [Try the three-room demo](https://tlonindustries.github.io/homepad/#demo)
 
 ## Try it now
 
@@ -17,7 +19,7 @@ This repository currently contains the website, interactive preview and tests. *
 ## Roadmap
 
 - [x] Browser demo with independent playback, volume and power for each room.
-- [ ] Find compatible TVs on the local network, let users select one and confirm pairing on the TV. Samsung and LG webOS are the first targets.
+- [ ] Find compatible TVs on the local network, let users select one and support on-screen pairing where required.
 - [ ] Name rooms, reconnect to approved devices and show what’s playing when the TV makes that information available.
 - [ ] Choose and arrange Android app shortcuts separately from TV apps.
 - [ ] Add a resizable Android home-screen widget.

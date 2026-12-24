@@ -5,6 +5,11 @@ const rooms = [
   {name: 'Office', title: 'Into the Forest', app: 'YouTube', state: 'off', volume: 22, position: 0, duration: 640}
 ]
 const $ = id => document.getElementById(id)
+const film = $('walkthrough')
+// Keep the poster and native controls for reduced motion, data saver or autoplay restrictions.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) {
+  film.play().catch(() => {})
+}
 const buttons = document.querySelectorAll('.rooms button')
 const screenPanel = document.querySelector('.screen')
 const clock = seconds => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
