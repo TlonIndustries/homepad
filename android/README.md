@@ -2,6 +2,8 @@
 
 Standalone Java app for Android 9 (API 28) and later. It starts empty. No backend, account, sample rooms or preselected apps are required.
 
+**[Download and install from your browser](https://tlonindustries.github.io/homepad/#availability)**. The steps below are for developers only.
+
 ## Build and test
 
 Use JDK 21, Android SDK Platform 35 and Build Tools 34.0.0 (the default for Android Gradle Plugin 8.7.3). Set `JAVA_HOME` and `ANDROID_HOME` to your JDK and SDK, respectively. From this `android/` directory:
@@ -16,7 +18,15 @@ Use `gradlew.bat` on Windows. The included Gradle 8.11.1 wrapper and dependencie
 - Test report: `app/build/reports/tests/testDebugUnitTest/index.html`.
 - Lint report: `app/build/reports/lint-results-debug.html`.
 
-The JVM tests run against synthetic SSDP packets, XML descriptors, SOAP responses and in-memory HTTP connections. They exercise destination checks, redirects, response size, service selection, identity changes, command bodies, volume limits and error handling. They do not open network sockets, install the app or exercise Android UI, Wi-Fi hardware or physical TVs.
+The JVM tests use simulated TVs and Robolectric. They cover TV controls, scheduling, release metadata, notification permissions and update links. They do not install the app or exercise physical TVs.
+
+## Publishing a signed update
+
+For maintainers only: use JDK 21 and SDK Build Tools 35.0.0. Keep the original release key and its password backed up securely outside the repository. `HOMEPAD_SIGNING_DIR` defaults to `~/Library/Application Support/HomePad Release`. A replacement key cannot update existing installs.
+
+1. Increment `versionCode` and `versionName` in `app/build.gradle`.
+2. Run `python3 release.py` from `android/`. It runs tests and lint, builds, signs, verifies the signing certificate against the published APK, and prepares `docs/HomePad.apk`, `docs/version.txt` and the website links.
+3. Run `python3 test/homepad.py` from the repository root. Publish the app, version file and site together in one commit to `main`. Check that the live APK matches the signed file. The release script does not push.
 
 ## Using the app
 
@@ -29,7 +39,8 @@ The JVM tests run against synthetic SSDP packets, XML descriptors, SOAP response
 ## Scope and privacy
 
 - Discovery only runs on request. It sends a single SSDP `M-SEARCH` for `MediaRenderer:1` on the active Wi-Fi interface and reads descriptions for up to 12 unique responders. No subnet sweeps, background discovery or service polling.
-- Only private, same-subnet IPv4 addresses are supported. Description, base and control URLs must be HTTP on the responding address. No DNS names, redirects, external hosts, proxies, credentials, or cellular fallback. The app uses `INTERNET` for local sockets and `ACCESS_NETWORK_STATE` to select Wi-Fi.
+- TV control only supports private, same-subnet IPv4 addresses. Description, base and control URLs must be HTTP on the responding address. No DNS names, redirects, external hosts, proxies, credentials, or cellular fallback for TV traffic.
+- Updates use a separate HTTPS request to the public [version file](https://tlonindustries.github.io/homepad/version.txt) on launch (cached for six hours), on request, and roughly daily when Android permits background work. The request sends no room, device or shortcut list. Android may defer background checks. Notification permission is optional; the in-app update button works independently. HomePad never installs packages itself.
 - UPnP HTTP is unencrypted and does not authenticate a device. Use a trusted network. Commands require a user tap and recheck the selected device ID against its current description before sending.
 - App-private preferences store room names, renderer IDs, the selected room and chosen launcher components. Addresses and control endpoints are held in memory only. Preferences are excluded from backup and device transfer.
 - This is an initial implementation, not a claim of universal TV compatibility. It does not provide vendor pairing, power, input switching, TV app launching, casting, a widget or a book reader. A smart TV may not expose UPnP controls for its built-in apps.

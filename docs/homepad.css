@@ -24,6 +24,7 @@ nav a:hover,.text-link:hover,footer a:hover{color:var(--signal)}
 .solid{background:var(--ink);color:var(--paper);border-color:var(--ink);padding:13px 24px}
 .solid:hover{background:var(--signal);border-color:var(--signal)}
 .text-link{display:inline-block;margin:12px 18px;font-weight:750;font-size:15px}
+.install-note{font-size:13px;margin-top:14px;color:var(--muted)}
 .hero,.tour,.band{display:grid;grid-template-columns: minmax(0, .94fr) minmax(0,1.15fr);align-items:center;gap:5%}
 .hero{grid-template-columns:minmax(0,.91fr) minmax(0,1.32fr);gap:3%;padding:clamp(48px,6vw,90px) 0}
 h1,h2,h3,p,figure{margin:0}
@@ -88,6 +89,9 @@ li:before{content:counter(n);display:grid;place-items:center;width:42px;height:4
 .band{padding:clamp(26px,5vw,60px);background:#211f23;color:#fff5ed;border-radius:28px}
 .band p:not(.label){font-size:18px}
 .band .label{color:#ff995b}
+.band .pill{margin-top:24px;color:#291a13;background:var(--orange);border-color:var(--orange)}
+.band .pill:hover{background:#ffad7a}
+.band p+p{margin-top:16px;color:#eadbd2}
 #questions{border:none;max-width:880px}
 #questions h2{margin-bottom:30px}
 details{border-top:1px solid var(--line)}

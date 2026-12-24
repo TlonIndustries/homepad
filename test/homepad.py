@@ -3,7 +3,11 @@ from pathlib import Path
 import sys
 from playwright.sync_api import sync_playwright, expect
 
-page = (Path(__file__).resolve().parents[1] / "docs" / "index.html").as_uri()
+site = Path(__file__).resolve().parents[1] / "docs"
+page = (site / "index.html").as_uri()
+code, name = (site / "version.txt").read_text().split()
+installer = site / "HomePad.apk"
+assert installer.read_bytes().startswith(b"PK")
 with sync_playwright() as pw:
     browser = pw.chromium.launch()
     for width, height, scheme in [(1440, 920, "light"), (1024, 768, "dark"), (390, 844, "light"), (320, 684, "dark")]:
@@ -28,8 +32,19 @@ with sync_playwright() as pw:
         assert p.evaluate("""Array.from(document.links).every(a =>
             a.getAttribute('href').startsWith('#')
                 ? document.getElementById(a.hash.slice(1))
-                : a.href.startsWith('https://github.com/TlonIndustries/homepad')
+                : a.download === 'HomePad.apk' || a.href.startsWith('https://github.com/TlonIndustries/homepad')
         )""")
+        links = p.locator("a[download]")
+        expect(links).to_have_count(3)
+        expect(p.locator("#version")).to_have_text(name)
+        for link in links.all():
+            expect(link).to_have_attribute("href", f"HomePad.apk?v={code}")
+            expect(link).to_be_visible()
+        expect(p.locator("header a[download]")).to_be_in_viewport()
+        with p.expect_download() as result:
+            p.locator("header a[download]").tap()
+        assert result.value.suggested_filename == "HomePad.apk"
+        assert result.value.path().read_bytes() == installer.read_bytes()
         expect(p.locator("#title")).to_have_text("Alpine Afterglow")
         p.tap("#toggle")
         expect(p.locator("#status")).to_have_text("Paused")

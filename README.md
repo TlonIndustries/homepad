@@ -2,25 +2,31 @@
 
 HomePad is a universal smart TV remote, app launcher and book reader in development for Android phones and tablets. The goal is one remote across brands. Each TV must expose compatible controls on your home network.
 
-**[Try the interactive demo](https://tlonindustries.github.io/homepad/#demo)** · [Explore features](https://tlonindustries.github.io/homepad/#inside) · [Suggest a device](https://github.com/TlonIndustries/homepad/issues)
+**[Download HomePad for Android](https://tlonindustries.github.io/homepad/HomePad.apk)** · [Install or update](https://tlonindustries.github.io/homepad/#availability) · [Try the interactive demo](https://tlonindustries.github.io/homepad/#demo)
 
 [![Watch a viewer pause, resume and adjust volume with HomePad](docs/images/watch.webp)](https://tlonindustries.github.io/homepad/#walkthrough)
 
 [Watch the 12-second animated walkthrough](https://tlonindustries.github.io/homepad/homepad.mp4) · [Try the three-room demo](https://tlonindustries.github.io/homepad/#demo)
 
-## Try it now
+## Install on Android 9+
+
+1. Open [HomePad](https://tlonindustries.github.io/homepad/) in your phone or tablet browser and tap **Download for Android**.
+2. Open **HomePad.apk**. If Android asks, allow installation from this browser. Tap **Install**, then **Open**. No account, computer, app store or companion app is needed.
+3. Allow notifications for new releases, or use **Check for updates** in the app. Download the new version from the same site and tap **Update**. Keep the old app installed to retain rooms and shortcuts.
+
+## Try the browser demo
 
 Select **Living room** and pause the video. Switch to **Office**, turn the TV on and change the volume. When you go back, the living room is still paused.
 
 The demo uses fictional rooms. It doesn't search your Wi-Fi, connect to devices or store your settings. Reload to reset it.
 
-## Android 0.1.0 · Developer preview
-
-[Build HomePad for Android 9+](android/README.md) with the included Gradle wrapper. This is a source preview, not a public installer.
+## What’s in the Android preview
 
 The app starts empty. Connect to your home Wi-Fi and tap **Find my TV** to choose a compatible UPnP MediaRenderer. Name its room, start media on the device and try playback or volume controls. **Choose apps** lets you pick shortcuts on your phone or tablet even without a TV.
 
 The browser demo and animation show the design direction. Power, live titles, TV app launching, widgets and reading are not in this Android build. Testing so far uses simulated renderers, not physical TVs.
+
+[Technical details, privacy and developer builds](android/README.md)
 
 ## Roadmap
 

@@ -2,6 +2,7 @@ package app.homepad;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.ActivityNotFoundException;
 import android.content.SharedPreferences;
 import android.graphics.drawable.GradientDrawable;
 import android.net.ConnectivityManager;
@@ -20,6 +21,7 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.Space;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import java.io.IOException;
 import java.net.SocketTimeoutException;
@@ -46,6 +48,7 @@ public final class MainActivity extends Activity {
     private LinearLayout page;
     private AlertDialog dialog;
     private boolean busy;
+    private boolean checking;
     private String status = "";
     private boolean error;
     private Session session;
@@ -79,11 +82,35 @@ public final class MainActivity extends Activity {
         ui.pad(page, Math.max(18, (width - 660) / 2), 22);
         scroll.addView(page, new FrameLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT));
         setContentView(scroll);
+        AppUpdates.start(this);
     }
 
     @Override protected void onResume() {
         super.onResume();
         refreshApps();
+        AppUpdates.notifyIfAllowed(this);
+        checkUpdates(false);
+    }
+
+    private void checkUpdates(boolean manual) {
+        if (checking) return;
+        checking = true;
+        if (manual) render();
+        AppUpdates.check(this, manual, ok -> {
+            checking = false;
+            if (isFinishing() || isDestroyed()) return;
+            render();
+            if (manual && (!ok || AppUpdates.available(this) == null))
+                Toast.makeText(this, ok ? "HomePad is up to date" : "Couldn’t check for updates. Try again later.",
+                        Toast.LENGTH_SHORT).show();
+        });
+    }
+
+    private void download(AppUpdates.Release release) {
+        try { startActivity(release.downloadPage()); }
+        catch (ActivityNotFoundException missing) {
+            Toast.makeText(this, "Open tlonindustries.github.io/homepad in your browser.", Toast.LENGTH_LONG).show();
+        }
     }
 
     private void refreshApps() {
@@ -120,6 +147,9 @@ public final class MainActivity extends Activity {
         ui.flex(header, ui.text("HomePad", 25, 800, ui.ink), 10);
         if (!id.isEmpty()) header.addView(ui.button("Find TVs", ui.spot, ui.signal, busy ? null : this::discover));
         ui.stack(page, header, 0);
+        AppUpdates.Release update = AppUpdates.available(this);
+        if (update != null) ui.stack(page, ui.button("Get HomePad " + update.name() + " ↗",
+                ui.spot, ui.signal, () -> download(update)), 16);
         if (!id.isEmpty()) roomTabs(id);
 
         LinearLayout deck = ui.line(false);
@@ -151,6 +181,11 @@ public final class MainActivity extends Activity {
             ui.stack(page, manage, 12);
         }
         apps();
+        LinearLayout version = ui.line(true);
+        ui.flex(version, ui.text("HomePad " + BuildConfig.VERSION_NAME, 13, 600, ui.muted), 0);
+        version.addView(ui.button(checking ? "Checking…" : "Check for updates", ui.card, ui.ink,
+                checking ? null : () -> checkUpdates(true)));
+        ui.stack(page, version, 28);
     }
 
     private FrameLayout screen(String id, Upnp.Renderer tv) {

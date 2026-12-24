@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Meet HomePad, a universal smart TV remote in development for Android. Watch it in action and try a remote with three sample rooms.">
+  <meta name="description" content="Download HomePad for Android phones and tablets. Find compatible TVs on home Wi-Fi, control playback and volume, and choose your app shortcuts.">
   <meta name="theme-color" content="#fff7ee">
   <title>HomePad — One remote for every room</title>
   <link rel="canonical" href="https://tlonindustries.github.io/homepad/">
@@ -19,7 +19,7 @@
 <header>
   <div class="wrap">
     <a class="brand" href="#top"><img src="images/homepad.svg" width="36" height="36" alt="">HomePad</a>
-    <nav aria-label="Main"><a href="#inside">Features</a><a href="#setup">Setup</a><a href="#questions">FAQ</a><a class="pill" href="#demo">Try the demo</a></nav>
+    <nav aria-label="Main"><a href="#demo">Demo</a><a href="#setup">Setup</a><a href="#questions">FAQ</a><a class="pill" href="HomePad.apk?v=2" download="HomePad.apk">Download APK</a></nav>
   </div>
 </header>
 <main class="wrap">
@@ -28,8 +28,9 @@
       <p class="label">Universal smart TV remote · Android</p>
       <h1>One remote.<br><em>Every room.</em></h1>
       <p class="intro">Pause a movie from the sofa. Turn up the sound without hunting for the remote. HomePad brings the TVs on your home Wi-Fi together on your phone or tablet.</p>
-      <a class="pill solid" href="#demo">Try the remote <span aria-hidden="true">↓</span></a>
-      <a class="text-link" href="#availability">Android preview</a>
+      <a class="pill solid" href="HomePad.apk?v=2" download="HomePad.apk">Download for Android <span aria-hidden="true">↓</span></a>
+      <a class="text-link" href="#demo">Try the demo</a>
+      <p class="install-note">Android 9+ · Phones &amp; tablets · <a href="#availability">How to install</a></p>
     </div>
     <figure class="film">
       <video id="walkthrough" width="1440" height="900" controls muted loop playsinline preload="metadata" poster="images/watch.webp" aria-label="Silent animation: a viewer uses HomePad to pause and resume a film on the living room TV, then raises the volume from 32 to 36.">
@@ -78,7 +79,7 @@
   </section>
 
   <section id="inside" class="section">
-    <p class="label">Inside HomePad</p>
+    <p class="label">Design preview · What’s coming</p>
     <h2>From movie night to one more chapter.</h2>
     <div class="tour">
       <div class="choices" role="group" aria-label="Explore HomePad">
@@ -95,7 +96,7 @@
   </section>
 
   <section class="section" id="setup">
-    <p class="label">Android developer preview</p>
+    <p class="label">Getting started</p>
     <h2>Make it yours.</h2>
     <ol>
       <li><h3>Find a TV</h3>Connect your phone and TV to the same home Wi-Fi. Turn on your TV and tap <b>Find my TV</b>.</li>
@@ -104,15 +105,24 @@
     </ol>
   </section>
   <section class="band" id="availability">
-    <div><p class="label">Android 0.1.0</p><h2>Try the first build.</h2></div>
-    <p><a href="https://github.com/TlonIndustries/homepad/tree/main/android">Build from source for Android 9+.</a> The first version includes Wi-Fi discovery, named rooms, playback, volume and phone shortcuts. Power, live titles, widgets and books are still in development. There’s no public installer yet.</p>
+    <div>
+      <p class="label">HomePad <span id="version">0.1.1</span> · Android 9+</p>
+      <h2>Install or update.</h2>
+      <a class="pill" href="HomePad.apk?v=2" download="HomePad.apk">Download HomePad <span aria-hidden="true">↓</span></a>
+    </div>
+    <div>
+      <p>Open <b>HomePad.apk</b> in your browser’s downloads. If Android asks, allow this browser to install apps. Tap <b>Install</b> or <b>Update</b>, then <b>Open</b>.</p>
+      <p>Allow notifications for new versions. You can also tap <b>Check for updates</b> in HomePad. Update without uninstalling to keep your rooms and shortcuts.</p>
+    </div>
   </section>
   <section class="section" id="questions">
     <h2>Questions</h2>
+    <details><summary>What’s in the Android app today?</summary><p>Find compatible TVs on Wi-Fi, name rooms, control playback and volume, and choose shortcuts on your phone or tablet. The demo previews additional features. Power, live titles, widgets and books are still in development.</p></details>
+    <details><summary>Do I need an app store or another app?</summary><p>No. Download the signed Android installer directly from this site. No account, computer or companion app is required. Your device’s security policy must allow installation from a browser.</p></details>
     <details><summary>Which smart TVs can I use?</summary><p>HomePad is designed to work across brands. The first Android build looks for devices that offer UPnP MediaRenderer controls on your home Wi-Fi. These controls may not work inside every streaming app. Physical TV testing is still ahead.</p></details>
     <details><summary>Why might I see an app instead of a show?</summary><p>Some streaming services share a title and playback position. Others only identify the app. An HDMI input may only report its name.</p></details>
     <details><summary>Does the demo connect to my home?</summary><p>No. The rooms here are fictional. The demo runs in your browser, never looks for devices and resets when you reload.</p></details>
-    <details><summary>Will I need a computer?</summary><p>The plan is for the remote, launcher and local books to work on Android without a server. A shared home library will be optional.</p></details>
+    <details><summary>How does HomePad check for updates?</summary><p>HomePad checks a small version file on this site when you open the app and periodically in the background. It doesn’t send your TV list, room names or shortcuts. Tap an update notice to return here and approve the new version.</p></details>
   </section>
 </main>
 <footer class="wrap"><a class="brand" href="#top">HomePad ↑</a><span><a href="https://github.com/TlonIndustries/homepad">GitHub</a> · <a href="https://github.com/TlonIndustries/homepad/issues">Feedback</a></span></footer>
