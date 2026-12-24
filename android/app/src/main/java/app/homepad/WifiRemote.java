@@ -16,6 +16,7 @@ import java.net.MulticastSocket;
 import java.net.NetworkInterface;
 import java.net.Proxy;
 import java.net.SocketTimeoutException;
+import java.net.URI;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -27,6 +28,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
+import java.util.function.BooleanSupplier;
 
 final class WifiRemote {
     private final Network network;
@@ -52,17 +54,28 @@ final class WifiRemote {
     private WifiRemote(Network network, LinkAddress link) {
         this.network = network;
         this.link = link;
-        upnp = new Upnp(new LocalHttp(url -> {
-            Ssdp.checkPeer(link.getAddress().getHostAddress(), link.getPrefixLength(), url.getHost());
-            return (HttpURLConnection) network.openConnection(url.toURL(), Proxy.NO_PROXY);
-        }));
+        upnp = new Upnp(new LocalHttp(this::open));
+    }
+
+    private HttpURLConnection open(URI url) throws IOException {
+        Ssdp.checkPeer(link.getAddress().getHostAddress(), link.getPrefixLength(), url.getHost());
+        return (HttpURLConnection) network.openConnection(url.toURL(), Proxy.NO_PROXY);
     }
 
     String send(ConnectivityManager manager, Upnp.Renderer selected, Upnp.Command action) throws IOException {
+        return send(manager, selected, action, () -> true);
+    }
+
+    String send(ConnectivityManager manager, Upnp.Renderer selected, Upnp.Command action,
+                BooleanSupplier stillSelected) throws IOException {
         WifiRemote active = current(manager);
         if (!network.equals(active.network) || !link.equals(active.link))
             throw new IOException("Wi-Fi changed. Find the TV again.");
-        return upnp.send(selected.ad(), action);
+        // A widget room change can land during description lookup or between GetVolume and SetVolume.
+        return new Upnp(new LocalHttp(url -> {
+            if (!stillSelected.getAsBoolean()) throw new IOException("Remote request expired.");
+            return open(url);
+        })).send(selected.ad(), action);
     }
 
     private List<Ssdp.Advertisement> search() throws IOException {

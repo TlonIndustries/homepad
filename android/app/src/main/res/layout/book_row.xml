@@ -1,0 +1,11 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/book_row" android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical">
+    <ImageView android:id="@+id/book_art" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:adjustViewBounds="true" android:scaleType="fitCenter" android:visibility="gone" />
+    <TextView android:id="@+id/book_text" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:paddingHorizontal="10dp" android:paddingVertical="5dp" android:fontFamily="serif"
+        android:textSize="17sp" android:lineSpacingExtra="4dp" android:breakStrategy="high_quality" />
+    <TextView android:id="@+id/book_meta" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:paddingHorizontal="10dp" android:paddingBottom="14dp" android:textSize="13sp" android:visibility="gone" />
+</LinearLayout>

@@ -181,6 +181,13 @@ public final class MainActivity extends Activity {
             ui.stack(page, manage, 12);
         }
         apps();
+        LinearLayout library = ui.line(true);
+        ui.flex(library, ui.text("Library", 24, 800, ui.ink), 0);
+        library.addView(ui.button("Open books", ui.spot, ui.signal,
+                () -> startActivity(new android.content.Intent(this, LibraryActivity.class))));
+        ui.stack(page, library, 24);
+        ui.stack(page, ui.text("Read local EPUBs here or add HomePad’s Library widget to your home screen.",
+                14, 500, ui.muted), 6);
         LinearLayout version = ui.line(true);
         ui.flex(version, ui.text("HomePad " + BuildConfig.VERSION_NAME, 13, 600, ui.muted), 0);
         version.addView(ui.button(checking ? "Checking…" : "Check for updates", ui.card, ui.ink,
@@ -381,6 +388,7 @@ public final class MainActivity extends Activity {
 
     private void select(String id) {
         rooms.edit().putString(SELECTED, id).apply();
+        RemoteWidget.refresh(this);
         status = "";
         error = false;
         render();

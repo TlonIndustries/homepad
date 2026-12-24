@@ -1,0 +1,162 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/remote_deck"
+    android:orientation="vertical"
+    android:padding="8dp"
+    tools:ignore="HardcodedText">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageButton
+            android:id="@+id/remote_open"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Open HomePad"
+            android:padding="8dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/homepad" />
+
+        <LinearLayout
+            android:id="@+id/remote_heading"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:orientation="vertical"
+            android:paddingHorizontal="4dp">
+
+            <TextView
+                android:id="@+id/remote_room"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="3"
+                android:autoSizeMaxTextSize="26sp"
+                android:autoSizeMinTextSize="15sp"
+                android:autoSizeStepGranularity="1sp"
+                android:autoSizeTextType="uniform"
+                android:ellipsize="end"
+                android:fontFamily="@font/manrope"
+                android:gravity="bottom"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:text="HomePad"
+                android:textColor="#FFFFFF"
+                android:textFontWeight="800" />
+
+            <TextView
+                android:id="@+id/remote_status"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="2"
+                android:accessibilityLiveRegion="polite"
+                android:autoSizeMaxTextSize="15sp"
+                android:autoSizeMinTextSize="11sp"
+                android:autoSizeStepGranularity="1sp"
+                android:autoSizeTextType="uniform"
+                android:ellipsize="end"
+                android:fontFamily="@font/manrope"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:text="Wi-Fi remote"
+                android:textColor="#FFDFC9"
+                android:textFontWeight="700" />
+        </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/remote_next"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/remote_key"
+            android:contentDescription="Next room"
+            android:src="@drawable/remote_next" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/remote_playback"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="4dp"
+        android:layout_weight="1"
+        android:orientation="horizontal">
+
+        <ImageButton
+            android:id="@+id/remote_play"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/remote_accent"
+            android:contentDescription="Play"
+            android:src="@drawable/remote_play" />
+
+        <ImageButton
+            android:id="@+id/remote_pause"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginHorizontal="6dp"
+            android:layout_weight="1"
+            android:background="@drawable/remote_key"
+            android:contentDescription="Pause"
+            android:src="@drawable/remote_pause" />
+
+        <ImageButton
+            android:id="@+id/remote_stop"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/remote_key"
+            android:contentDescription="Stop"
+            android:src="@drawable/remote_stop" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/remote_volume"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="4dp"
+        android:layout_weight="1"
+        android:background="@drawable/remote_key"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageButton
+            android:id="@+id/remote_lower"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/remote_key"
+            android:contentDescription="Volume down"
+            android:src="@drawable/remote_lower" />
+
+        <TextView
+            android:layout_width="72dp"
+            android:layout_height="match_parent"
+            android:autoSizeMaxTextSize="17sp"
+            android:autoSizeMinTextSize="12sp"
+            android:autoSizeStepGranularity="1sp"
+            android:autoSizeTextType="uniform"
+            android:fontFamily="@font/manrope"
+            android:gravity="center"
+            android:maxLines="1"
+            android:text="Volume"
+            android:textColor="#FFFFFF"
+            android:textFontWeight="700" />
+
+        <ImageButton
+            android:id="@+id/remote_raise"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/remote_key"
+            android:contentDescription="Volume up"
+            android:src="@drawable/remote_raise" />
+    </LinearLayout>
+</LinearLayout>

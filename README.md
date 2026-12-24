@@ -24,7 +24,16 @@ The demo uses fictional rooms. It doesn't search your Wi-Fi, connect to devices 
 
 The app starts empty. Connect to your home Wi-Fi and tap **Find my TV** to choose a compatible UPnP MediaRenderer. Name its room, start media on the device and try playback or volume controls. **Choose apps** lets you pick shortcuts on your phone or tablet even without a TV.
 
-The browser demo and animation show the design direction. Power, live titles, TV app launching, widgets and reading are not in this Android build. Testing so far uses simulated renderers, not physical TVs.
+The browser demo and animation show the design direction. Power, live titles and TV app launching are not in this Android build. Testing so far uses simulated renderers, not physical TVs.
+
+### Home-screen widgets
+
+Hold an empty space on the home screen, choose **Widgets → HomePad** and add either widget. Drag the edges to resize.
+
+- **Remote** follows your selected room. Tap the room switcher, use playback or volume, or tap the HomePad icon to open the app. The first tap may take a moment to reconnect over Wi-Fi.
+- **Library** works offline without a TV. Tap **+ Add EPUB** to import a DRM-free book from the Android file picker, or use **Open books** in the app. Choose a book, swipe up to read, tap a paragraph to save your place and use **Next** or **Prev** to change sections. Tap the title for your shelf. Each widget has its own light/dark setting.
+
+Books and bookmarks stay on this device. Hold a book in the app’s library to remove its local copy. Removing a widget does not remove your books.
 
 [Technical details, privacy and developer builds](android/README.md)
 
@@ -36,8 +45,9 @@ The browser demo and animation show the design direction. Power, live titles, TV
 - [x] Choose and arrange installed Android app shortcuts.
 - [ ] Expand device support, including on-screen pairing, wake and TV app launching.
 - [ ] Show what’s playing when the TV makes that information available.
-- [ ] Add a resizable Android home-screen widget.
-- [ ] Read local books with chapter navigation, bookmarks and progress for each reader.
+- [x] Add resizable Android remote and library widgets.
+- [x] Read local EPUBs with section navigation, full-color illustrations and a saved place per book.
+- [ ] Add separate reader profiles and more book formats.
 - [ ] Test supported models and publish a compatibility guide before the Android beta.
 
 ## Design previews

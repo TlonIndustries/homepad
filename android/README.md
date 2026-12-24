@@ -18,7 +18,7 @@ Use `gradlew.bat` on Windows. The included Gradle 8.11.1 wrapper and dependencie
 - Test report: `app/build/reports/tests/testDebugUnitTest/index.html`.
 - Lint report: `app/build/reports/lint-results-debug.html`.
 
-The JVM tests use simulated TVs and Robolectric. They cover TV controls, scheduling, release metadata, notification permissions and update links. They do not install the app or exercise physical TVs.
+The JVM tests use simulated TVs, generated EPUBs and Robolectric. They cover TV controls, both widgets, imported books, bookmarks, scheduling, release metadata, notification permissions and update links. They do not install the app or exercise physical TVs.
 
 ## Publishing a signed update
 
@@ -35,14 +35,17 @@ For maintainers only: use JDK 21 and SDK Build Tools 35.0.0. Keep the original r
 3. Start media on the renderer. Play, pause and stop use its advertised `AVTransport` service (instance 0). Volume uses `RenderingControl` on the Master channel: read the current value, then change by one within 0–100. Controls are shown by service, not individual action; a device can decline an action. Acknowledgments are not live playback state. The sunset is artwork, not a TV feed.
 4. After reopening the app, use **Reconnect on Wi-Fi** to rediscover saved devices. If Wi-Fi changes or a TV moves to a new address, use **Find TVs** again.
 5. **Choose apps** works without a TV. Select installed Android launcher activities and save. Use **Edit apps** to remove them or uncheck and recheck to move one to the end. Shortcuts open on the phone or tablet, not the TV.
+6. In Android’s widget picker, add **HomePad · Remote**. The icon opens the app. Switch rooms using the arrow. A tap starts a short foreground service so Android can allow Wi-Fi access while the app is closed. Longer commands may show a temporary notification. Expired taps are discarded.
+7. Add **HomePad · Library** or tap **Open books** in the app. Import a DRM-free EPUB (up to 100 MB) through Android’s document picker. Text and raster illustrations reflow into a scrolling section. Thin, solid-color rules become spacing. CSS layouts, embedded media and scripts are not rendered. Tap a paragraph to save your position; scrolling alone does not change it. A section turn saves the start of that section.
 
 ## Scope and privacy
 
-- Discovery only runs on request. It sends a single SSDP `M-SEARCH` for `MediaRenderer:1` on the active Wi-Fi interface and reads descriptions for up to 12 unique responders. No subnet sweeps, background discovery or service polling.
+- Discovery only runs on request, including a widget command that needs to reconnect to a saved renderer. It sends a single SSDP `M-SEARCH` for `MediaRenderer:1` on the active Wi-Fi interface and reads descriptions for up to 12 unique responders. No subnet sweeps, unattended discovery or service polling.
 - TV control only supports private, same-subnet IPv4 addresses. Description, base and control URLs must be HTTP on the responding address. No DNS names, redirects, external hosts, proxies, credentials, or cellular fallback for TV traffic.
 - Updates use a separate HTTPS request to the public [version file](https://tlonindustries.github.io/homepad/version.txt) on launch (cached for six hours), on request, and roughly daily when Android permits background work. The request sends no room, device or shortcut list. Android may defer background checks. Notification permission is optional; the in-app update button works independently. HomePad never installs packages itself.
 - UPnP HTTP is unencrypted and does not authenticate a device. Use a trusted network. Commands require a user tap and recheck the selected device ID against its current description before sending.
 - App-private preferences store room names, renderer IDs, the selected room and chosen launcher components. Addresses and control endpoints are held in memory only. Preferences are excluded from backup and device transfer.
-- This is an initial implementation, not a claim of universal TV compatibility. It does not provide vendor pairing, power, input switching, TV app launching, casting, a widget or a book reader. A smart TV may not expose UPnP controls for its built-in apps.
+- Imported books are copied into app-private storage. The reader does not request broad storage permissions, fetch external resources or send books or bookmarks to a server. Long-press a title on the in-app shelf to remove its copy and bookmark. Anyone who can see your home screen can see the displayed text.
+- This is an initial implementation, not a claim of universal TV compatibility. It does not provide vendor pairing, power, input switching, TV app launching or casting. A smart TV may not expose UPnP controls for its built-in apps.
 
 Manrope is bundled under the [SIL Open Font License](app/src/main/assets/manrope-LICENSE.txt). The logo and sunset are adapted from HomePad’s public website assets and packaged locally.
