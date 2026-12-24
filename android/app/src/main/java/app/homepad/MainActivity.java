@@ -388,7 +388,8 @@ public final class MainActivity extends Activity {
 
     private void select(String id) {
         rooms.edit().putString(SELECTED, id).apply();
-        RemoteWidget.refresh(this);
+        RemoteWidget.refresh(this, session == null ? null : session.wifi(),
+                session == null ? null : session.find(id));
         status = "";
         error = false;
         render();

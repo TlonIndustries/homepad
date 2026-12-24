@@ -119,6 +119,24 @@ public class RemoteWidgetTest {
         assertNull(RemotePress.command(tap(STOP), 0, null));
     }
 
+    @Test public void freshlySelectedRoomShowsOnlyKnownControlsBeforeAnyTap() throws Exception {
+        var ctor = WifiRemote.class.getDeclaredConstructor(android.net.Network.class, android.net.LinkAddress.class);
+        ctor.setAccessible(true);
+        WifiRemote wifi = ctor.newInstance(null, null); // no network needed for display
+        var url = java.net.URI.create("http://192.0.2.1/control");
+        var tv = new Upnp.Renderer(new Ssdp.Advertisement("uuid:2", url), "Speaker",
+                null, new Upnp.Service("RenderingControl", url));
+        RemoteWidget.refresh(app, wifi, tv);
+        View view = inflate();
+        assertEquals(View.GONE, view.findViewById(R.id.remote_playback).getVisibility());
+        assertEquals(View.VISIBLE, view.findViewById(R.id.remote_volume).getVisibility());
+        next();
+        RemoteWidget.refresh(app, wifi, tv); // the old speaker cannot restrict a new room
+        RemoteWidget.views(app).reapply(app, view);
+        assertEquals(View.VISIBLE, view.findViewById(R.id.remote_playback).getVisibility());
+        assertNull(shadowOf(app).getNextStartedService());
+    }
+
     public static final class SimulatedPress extends RemotePress {
         final CountDownLatch searching = new CountDownLatch(1);
         final CountDownLatch discovery = new CountDownLatch(1);
