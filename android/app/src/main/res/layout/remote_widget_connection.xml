@@ -1,0 +1,8 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/RemoteRow" android:layout_marginTop="4dp" tools:ignore="HardcodedText">
+    <TextView android:id="@+id/remote_reconnect" style="@style/RemoteControl"
+        android:text="Reconnect" android:textColor="#FFBC92" />
+    <TextView android:id="@+id/remote_pair" style="@style/RemoteControl"
+        android:layout_marginStart="4dp" android:text="Pair again" />
+</LinearLayout>

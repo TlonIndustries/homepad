@@ -1,6 +1,6 @@
 # HomePad — one remote for every room
 
-HomePad is a universal smart TV remote, app launcher and book reader in development for Android phones and tablets. The goal is one remote across brands. Each TV must expose compatible controls on your home network.
+HomePad is a Wi-Fi TV remote, Android app launcher and EPUB reader for phones and tablets. The 0.3.0 preview adds pairing for Samsung Tizen, LG webOS and Fire TV alongside UPnP MediaRenderer controls. **HomePad has been tested with simulated TVs only.** A brand name doesn’t guarantee that a particular model, firmware or streaming app will work.
 
 **[Download HomePad for Android](https://tlonindustries.github.io/homepad/HomePad.apk)** · [Install or update](https://tlonindustries.github.io/homepad/#availability) · [Try the interactive demo](https://tlonindustries.github.io/homepad/#demo)
 
@@ -12,25 +12,46 @@ HomePad is a universal smart TV remote, app launcher and book reader in developm
 
 1. Open [HomePad](https://tlonindustries.github.io/homepad/) in your phone or tablet browser and tap **Download for Android**.
 2. Open **HomePad.apk**. If Android asks, allow installation from this browser. Tap **Install**, then **Open**. No account, computer, app store or companion app is needed.
-3. Allow notifications for new releases, or use **Check for updates** in the app. Download the new version from the same site and tap **Update**. Keep the old app installed to retain rooms and shortcuts.
+3. Allow notifications for new releases, or use **Check for updates** in the app. Download the new version from the same site and tap **Update**. The app ID stays `app.homepad`. Update over 0.2.1 without uninstalling to keep saved TVs, shortcuts, books, bookmarks and widgets.
 
 ## Try the browser demo
 
-Select **Living room** and pause the video. Switch to **Office**, turn the TV on and change the volume. When you go back, the living room is still paused.
+Pause the first TV. Switch to the third, turn it on and change the volume. When you go back, the first TV is still paused.
 
 The demo uses fictional rooms. It doesn't search your Wi-Fi, connect to devices or store your settings. Reload to reset it.
 
-## What’s in the Android preview
+## Connect a TV in 0.3.0
 
-The app starts empty. Connect to your home Wi-Fi and tap **Find my TV** to choose a compatible UPnP MediaRenderer. Name its room, start media on the device and try playback or volume controls. **Choose apps** lets you pick shortcuts on your phone or tablet even without a TV.
+The app starts empty. Turn on the TV, join the same trusted home Wi-Fi and tap **Find my TV**. Select your device and name the room, for example **Atrium**. Use **Find TVs** for another device. Select a room to **Rename** it or **Forget TV**.
 
-The browser demo and animation show the design direction. Power, live titles and TV app launching are not in this Android build. Testing so far uses simulated renderers, not physical TVs.
+- **Samsung Tizen or LG webOS:** Start pairing in HomePad and approve the request on the TV. Only accept prompts you initiated.
+- **Fire TV:** Follow the [debugging and approval steps](#fire-tv-setup) below. HomePad uses fast key presses where available and falls back to standard Android key events.
+- **UPnP MediaRenderer:** Enable media rendering if needed. Start media on the device and try play, pause, stop or volume. Available actions depend on the services the renderer offers; they may not control its built-in apps.
 
-### Home-screen widgets
+HomePad shows the title, active app and playing or paused state when reported. The artwork and timeline in the browser demo are illustrative. **Choose apps** adds shortcuts to apps on your Android phone or tablet, even without a TV. It does not launch apps on the TV.
+
+### Fire TV setup
+
+ADB Debugging gives an approved device broad command access to Fire TV, beyond remote buttons. Use it only on a trusted network and approve only a device you control.
+
+1. On Fire TV, open **Settings → My Fire TV → Developer Options**. If hidden, go to **My Fire TV → About**, highlight the device name, press **Select** seven times, then go back.
+2. Enable **ADB Debugging**. You don’t need to enable installation from unknown sources on Fire TV.
+3. Choose the Fire TV in HomePad and start pairing. Accept **Allow USB debugging?** on the TV only for the request you just made, even though you’re using Wi-Fi. Remember the authorization only on a trusted personal device.
+4. When you stop using this connection, turn off **ADB Debugging** and revoke debugging authorizations if available. Turning it off also stops HomePad’s Fire TV controls. Forgetting a room in HomePad does not revoke access on the TV.
+
+### Reconnect and power
+
+For Samsung, LG and Fire TV, HomePad checks the connection when you open the app, select a TV or regain Wi-Fi while the app is open. Use **Reconnect** for that TV in the app or Remote widget. If it isn’t found, check power and Wi-Fi. If pairing is needed or access was refused, use **Pair again** from either place and approve the new request on the TV. HomePad keeps the previous pairing until a replacement succeeds.
+
+If a Samsung TV doesn’t report power state, tap **Power** and check the screen yourself. Choose **Screen is off · Turn on** or **Screen is on · Turn off**. To leave it on, choose **Already on · No power key**. In network standby, HomePad sends one paired power press to toggle power. Wait before tapping again. If the TV is offline, HomePad can try Wake-on-LAN with a known hardware address. Waking requires a TV and network configured for it.
+
+TV connections stay on your local Wi-Fi subnet. HomePad keeps Samsung, LG and Fire TV details, including the last LAN address and pairing data, in app-private storage separate from UPnP renderer IDs.
+
+## Home-screen widgets
 
 Hold an empty space on the home screen, choose **Widgets → HomePad** and add either widget. Drag the edges to resize.
 
-- **Remote** follows your selected room. Tap the room switcher, use playback or volume, or tap the HomePad icon to open the app. The first tap may take a moment to reconnect over Wi-Fi.
+- **Remote** follows your selected room. Tap the heading to open the app or the arrow to change rooms. On a compact TV remote, tap **More** for playback, volume, power, Reconnect and Pair again. Tap **D-pad** to return. The first tap may take a moment to reconnect over Wi-Fi.
 - **Library** works offline without a TV. Tap **+ Add EPUB** to import a DRM-free book from the Android file picker, or use **Open books** in the app. Choose a book, swipe up to read, tap a paragraph to save your place and use **Next** or **Prev** to change sections. Tap the title for your shelf. Each widget has its own light/dark setting.
 
 Books and bookmarks stay on this device. Hold a book in the app’s library to remove its local copy. Removing a widget does not remove your books.
@@ -40,11 +61,11 @@ Books and bookmarks stay on this device. Hold a book in the app’s library to r
 ## Roadmap
 
 - [x] Browser demo with independent playback, volume and power for each room.
-- [x] Discover compatible UPnP devices over Wi-Fi, save rooms and reconnect on request.
+- [x] Discover TVs over Wi-Fi, save rooms and reconnect per TV.
 - [x] Play, pause, stop and adjust volume when the renderer supports those controls.
 - [x] Choose and arrange installed Android app shortcuts.
-- [ ] Expand device support, including on-screen pairing, wake and TV app launching.
-- [ ] Show what’s playing when the TV makes that information available.
+- [x] Add on-screen pairing, power controls and wake where available.
+- [x] Show what’s playing when the TV makes that information available.
 - [x] Add resizable Android remote and library widgets.
 - [x] Read local EPUBs with section navigation, full-color illustrations and a saved place per book.
 - [ ] Add separate reader profiles and more book formats.

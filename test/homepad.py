@@ -64,6 +64,12 @@ with sync_playwright() as pw:
             expect(choice).to_have_attribute("aria-pressed", "true")
             p.locator("#shot").evaluate("img => img.decode()")
             assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        for guide, topic in [("fire-tv", "ADB Debugging"), ("reconnect", "Pair again"),
+                             ("samsung-power", "Wake-on-LAN")]:
+            panel = p.locator(f"#setup #{guide}")
+            panel.locator("summary").tap()
+            expect(panel.locator("p").filter(has_text=topic).first).to_be_visible()
+            assert p.evaluate("document.documentElement.scrollWidth <= innerWidth"), (width, guide)
         assert not errors, errors
         p.close()
     browser.close()

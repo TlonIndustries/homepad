@@ -1,0 +1,30 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@android:id/background" style="@style/RemoteDeck" tools:ignore="HardcodedText">
+    <include layout="@layout/remote_widget_heading" />
+    <LinearLayout style="@style/RemotePanel">
+        <include layout="@layout/remote_widget_pad" />
+        <LinearLayout android:id="@+id/remote_media" style="@style/RemotePanel">
+            <LinearLayout style="@style/RemoteRow">
+                <ImageButton android:id="@+id/remote_play" style="@style/RemoteControl"
+                    android:background="@drawable/remote_accent"
+                    android:src="@drawable/remote_play" android:contentDescription="Play" />
+                <ImageButton android:id="@+id/remote_pause" style="@style/RemoteControl"
+                    android:layout_marginHorizontal="4dp"
+                    android:src="@drawable/remote_pause" android:contentDescription="Pause" />
+                <TextView android:id="@+id/remote_power" style="@style/RemoteControl"
+                    android:textColor="#FFBC92" />
+            </LinearLayout>
+            <LinearLayout style="@style/RemoteRow" android:layout_marginTop="4dp">
+                <ImageButton android:id="@+id/remote_lower" style="@style/RemoteControl"
+                    android:src="@drawable/remote_lower" android:contentDescription="Volume down" />
+                <TextView android:id="@+id/remote_mute" style="@style/RemoteControl"
+                    android:layout_marginHorizontal="4dp" android:text="Mute" />
+                <ImageButton android:id="@+id/remote_raise" style="@style/RemoteControl"
+                    android:src="@drawable/remote_raise" android:contentDescription="Volume up" />
+            </LinearLayout>
+            <include layout="@layout/remote_widget_connection" />
+        </LinearLayout>
+        <TextView android:id="@+id/remote_detail" style="@style/RemoteDetail" />
+    </LinearLayout>
+</LinearLayout>

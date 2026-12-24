@@ -31,8 +31,8 @@ import java.util.concurrent.TimeUnit;
 import java.util.function.BooleanSupplier;
 
 final class WifiRemote {
-    private final Network network;
-    private final LinkAddress link;
+    final Network network;
+    final LinkAddress link;
     private final Upnp upnp;
 
     static WifiRemote current(ConnectivityManager manager) throws IOException {
@@ -62,6 +62,10 @@ final class WifiRemote {
         return (HttpURLConnection) network.openConnection(url.toURL(), Proxy.NO_PROXY);
     }
 
+    boolean sameLink(WifiRemote other) {
+        return network.equals(other.network) && link.equals(other.link);
+    }
+
     String send(ConnectivityManager manager, Upnp.Renderer selected, Upnp.Command action) throws IOException {
         return send(manager, selected, action, () -> true);
     }
@@ -69,7 +73,7 @@ final class WifiRemote {
     String send(ConnectivityManager manager, Upnp.Renderer selected, Upnp.Command action,
                 BooleanSupplier stillSelected) throws IOException {
         WifiRemote active = current(manager);
-        if (!network.equals(active.network) || !link.equals(active.link))
+        if (!sameLink(active))
             throw new IOException("Wi-Fi changed. Find the TV again.");
         // A widget room change can land during description lookup or between GetVolume and SetVolume.
         return new Upnp(new LocalHttp(url -> {

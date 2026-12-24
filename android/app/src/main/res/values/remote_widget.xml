@@ -1,0 +1,54 @@
+<resources>
+    <style name="RemoteDeck">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:background">@drawable/remote_deck</item>
+        <item name="android:padding">8dp</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+    <style name="RemotePanel">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginTop">4dp</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+    <style name="RemoteDetail">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">24dp</item>
+        <item name="android:paddingHorizontal">8dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:fontFamily">@font/manrope</item>
+        <item name="android:textColor">#FFDFC9</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+    <style name="RemoteRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:layoutDirection">ltr</item>
+    </style>
+    <style name="RemoteControl">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@drawable/remote_key</item>
+        <item name="android:gravity">center</item>
+        <item name="android:padding">2dp</item>
+        <item name="android:fontFamily">@font/manrope</item>
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:textFontWeight">750</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:autoSizeTextType">uniform</item>
+        <item name="android:autoSizeMinTextSize">11sp</item>
+        <item name="android:autoSizeMaxTextSize">15sp</item>
+        <item name="android:autoSizeStepGranularity">1sp</item>
+    </style>
+    <style name="RemoteRail" parent="RemoteControl">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">0dp</item>
+    </style>
+</resources>

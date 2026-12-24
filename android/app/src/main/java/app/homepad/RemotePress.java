@@ -31,7 +31,11 @@ public class RemotePress extends Service {
     private int lastStart;
     private volatile boolean stopped;
 
-    record Feedback(Room room, String message, boolean playback, boolean volume) {}
+    record Feedback(Room room, String message, boolean playback, boolean volume, TvHub.Status snapshot) {
+        Feedback(Room room, String message, boolean playback, boolean volume) {
+            this(room, message, playback, volume, null);
+        }
+    }
     private static Feedback last;
 
     static Feedback feedback(Room room) {
@@ -39,6 +43,14 @@ public class RemotePress extends Service {
         Link link = cached;
         boolean known = link != null && link.room().equals(room);
         return new Feedback(room, "Open app", !known || link.playback(), !known || link.volume());
+    }
+
+    static String vendorMessage(Room room, TvHub.Status status) {
+        // A newer status check supersedes transient press feedback, even if its text is identical.
+        if (last != null && room.equals(last.room()) && (status == null || status == last.snapshot())) {
+            return last.message();
+        }
+        return status == null ? "Tap Reconnect" : status.title();
     }
 
     interface Send {
@@ -85,13 +97,28 @@ public class RemotePress extends Service {
         main.postDelayed(this::abort, 60_000);
     }
 
+    private static boolean originalTap(Intent intent, int flags, Room room) {
+        return intent != null && intent.getAction() != null
+                && (flags & (START_FLAG_REDELIVERY | START_FLAG_RETRY)) == 0
+                && room != null && room.matches(intent);
+    }
+
     static Upnp.Command command(Intent intent, int flags, Room room) {
-        if (intent == null || (flags & (START_FLAG_REDELIVERY | START_FLAG_RETRY)) != 0
-                || room == null || !room.matches(intent)) return null;
+        if (!originalTap(intent, flags, room) || TvHub.vendor(room.id())) return null;
         for (Upnp.Command key : Upnp.Command.values()) {
             if (key.name().equals(intent.getAction())) return key;
         }
         return null;
+    }
+
+    static String vendorCommand(Intent intent, int flags, Room room) {
+        if (!originalTap(intent, flags, room) || !TvHub.vendor(room.id())) return null;
+        return switch (intent.getAction()) {
+            case "up", "down", "left", "right", "ok", "back", "home", "menu", "input",
+                    "volup", "voldn", "mute", "play", "pause", "on", "off",
+                    RemoteWidget.RECONNECT -> intent.getAction();
+            default -> null;
+        };
     }
 
     @Override public int onStartCommand(Intent intent, int flags, int startId) {
@@ -106,7 +133,8 @@ public class RemotePress extends Service {
         }
         Room room = Room.current(this);
         Upnp.Command key = command(intent, flags, room);
-        if (stopped || key == null || pending >= MAX_PENDING) {
+        String action = vendorCommand(intent, flags, room);
+        if (stopped || (key == null && action == null) || pending >= MAX_PENDING) {
             RemoteWidget.redraw(this);
             if (pending == 0) finish();
             return START_NOT_STICKY;
@@ -114,11 +142,15 @@ public class RemotePress extends Service {
         long until = SystemClock.elapsedRealtime() + TAP_LIFETIME_MS;
         pending++;
         Feedback prior = feedback(room);
-        last = new Feedback(room, "Sending…", prior.playback(), prior.volume());
+        String progress = RemoteWidget.RECONNECT.equals(action) ? "Reconnecting…" : "Sending…";
+        last = new Feedback(room, progress, prior.playback(), prior.volume(),
+                action == null ? null : TvHub.get(this).cached(room.id()));
         RemoteWidget.redraw(this);
         serial.execute(() -> {
-            Feedback result = execute(room, key, () -> !stopped && SystemClock.elapsedRealtime() < until
-                    && room.equals(Room.current(this)));
+            BooleanSupplier current = () -> !stopped && SystemClock.elapsedRealtime() < until
+                    && room.equals(Room.current(this));
+            Feedback result = action == null ? execute(room, key, current)
+                    : executeVendor(room, action, current);
             main.post(() -> {
                 if (stopped) return;
                 if (--pending == 0) {
@@ -129,6 +161,34 @@ public class RemotePress extends Service {
             });
         });
         return START_NOT_STICKY;
+    }
+
+    TvHub.Status reconnect(Room room) throws IOException {
+        return TvHub.get(this).status(room.id(), true);
+    }
+
+    TvHub.Status send(Room room, String action, BooleanSupplier current) throws IOException {
+        return TvHub.get(this).send(room.id(), action, current);
+    }
+
+    private Feedback executeVendor(Room room, String action, BooleanSupplier current) {
+        TvHub hub = TvHub.get(this);
+        try {
+            if (!current.getAsBoolean()) {
+                return new Feedback(room, "Tap expired", true, true, hub.cached(room.id()));
+            }
+            // A launcher may still hold yesterday's power tap after process death or a status change.
+            if (("on".equals(action) || "off".equals(action))
+                    && !action.equals(RemoteWidget.powerAction(room, hub.cached(room.id())))) {
+                return new Feedback(room, "Check power", true, true, hub.cached(room.id()));
+            }
+            TvHub.Status result = RemoteWidget.RECONNECT.equals(action)
+                    ? reconnect(room) : send(room, action, current);
+            return new Feedback(room, result.title(), true, true, result);
+        } catch (IOException | RuntimeException failed) {
+            // A failed acknowledgement is not permission to repeat a key or start pairing.
+            return new Feedback(room, "Check TV and Wi-Fi", true, true, hub.cached(room.id()));
+        }
     }
 
     private Feedback execute(Room room, Upnp.Command command, BooleanSupplier current) {

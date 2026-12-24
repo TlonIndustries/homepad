@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Download HomePad for Android. Control compatible TVs over Wi-Fi, choose app shortcuts and read local EPUBs with two home-screen widgets.">
+  <meta name="description" content="HomePad for Android 9+: try Wi-Fi controls for Samsung Tizen, LG webOS, Fire TV and UPnP renderers. Read local EPUBs and add home-screen widgets.">
   <meta name="theme-color" content="#fff7ee">
   <title>HomePad — One remote for every room</title>
   <link rel="canonical" href="https://tlonindustries.github.io/homepad/">
@@ -19,25 +19,25 @@
 <header>
   <div class="wrap">
     <a class="brand" href="#top"><img src="images/homepad.svg" width="36" height="36" alt="">HomePad</a>
-    <nav aria-label="Main"><a href="#demo">Demo</a><a href="#setup">Setup</a><a href="#questions">FAQ</a><a class="pill" href="HomePad.apk?v=4" download="HomePad.apk">Download APK</a></nav>
+    <nav aria-label="Main"><a href="#demo">Demo</a><a href="#setup">Setup</a><a href="#questions">FAQ</a><a class="pill" href="HomePad.apk?v=5" download="HomePad.apk">Download APK</a></nav>
   </div>
 </header>
 <main class="wrap">
   <div class="hero">
     <div>
-      <p class="label">Universal smart TV remote · Android</p>
+      <p class="label">Wi-Fi TV remote · Android</p>
       <h1>One remote.<br><em>Every room.</em></h1>
-      <p class="intro">Pause a movie from the sofa. Turn up the sound without hunting for the remote. Add the remote or a favorite book to your Android home screen.</p>
-      <a class="pill solid" href="HomePad.apk?v=4" download="HomePad.apk">Download for Android <span aria-hidden="true">↓</span></a>
+      <p class="intro">Try the remote with Samsung Tizen, LG webOS, Fire TV or a UPnP media renderer. Keep the controls or a favorite book on your Android home screen.</p>
+      <a class="pill solid" href="HomePad.apk?v=5" download="HomePad.apk">Download for Android <span aria-hidden="true">↓</span></a>
       <a class="text-link" href="#demo">Try the demo</a>
-      <p class="install-note">Android 9+ · Phones &amp; tablets · <a href="#availability">How to install</a></p>
+      <p class="install-note">Android 9+ · Phones &amp; tablets · <a href="#availability">How to install</a><br>HomePad has been tested with simulated TVs only. <a href="#setup">Check setup</a></p>
     </div>
     <figure class="film">
-      <video id="walkthrough" width="1440" height="900" controls muted loop playsinline preload="metadata" poster="images/watch.webp" aria-label="Silent animation: a viewer uses HomePad to pause and resume a film on the living room TV, then raises the volume from 32 to 36.">
+      <video id="walkthrough" width="1440" height="900" controls muted loop playsinline preload="metadata" poster="images/watch.webp" aria-label="Silent animation: a viewer uses HomePad to pause and resume a film on the Atrium TV, then raises the volume from 32 to 36.">
         <source src="homepad.mp4" type="video/mp4">
         A viewer pauses and resumes a film, then raises the TV volume from their phone.
       </video>
-      <figcaption>HomePad in the living room · Animated preview · 12 sec</figcaption>
+      <figcaption>HomePad in the Atrium · Animated preview · 12 sec</figcaption>
     </figure>
   </div>
 
@@ -45,19 +45,19 @@
     <div>
       <p class="label">Interactive demo</p>
       <h2>Three rooms. Your turn.</h2>
-      <p class="intro">Pause the living room, switch to the office and turn on its TV. Come back and your movie is still right where you left it.</p>
+      <p class="intro">Pause the first TV, switch to the third and turn it on. Come back and your movie is still right where you left it.</p>
       <a class="text-link" href="#setup">How setup works ↓</a>
     </div>
     <div>
       <div class="device">
         <div class="rooms" role="group" aria-label="Choose a sample room">
-          <button aria-pressed="true">Living room<small>Alpine Afterglow</small></button>
+          <button aria-pressed="true">Atrium<small>Alpine Afterglow</small></button>
           <button aria-pressed="false">Bedroom<small>The Crossing</small></button>
-          <button aria-pressed="false">Office<small>Off</small></button>
+          <button aria-pressed="false">Gallery<small>Off</small></button>
         </div>
         <div class="screen">
           <span id="status">Playing</span>
-          <div aria-live="polite" aria-atomic="true"><h2 id="title">Alpine Afterglow</h2><span id="source">Living room · YouTube</span></div>
+          <div aria-live="polite" aria-atomic="true"><h2 id="title">Alpine Afterglow</h2><span id="source">Atrium · YouTube</span></div>
           <div class="timeline">
             <input type="range" id="seek" min="0" max="900" value="215" aria-label="Playback position">
             <span id="time">3:35 / 15:00</span>
@@ -83,8 +83,8 @@
     <h2>From movie night to one more chapter.</h2>
     <div class="tour">
       <div class="choices" role="group" aria-label="Explore HomePad">
-        <button aria-pressed="true" data-shot="tablet" data-alt="Tablet remote showing the title and playback state for each room"><b>Room by room</b><span>See the title and artwork when the TV shares them. Otherwise, see the active app or input.</span></button>
-        <button aria-pressed="false" data-shot="apps" data-alt="Android launcher with groups of favorite apps"><b>Your shortcuts</b><span>Choose the apps you use on your phone and keep TV shortcuts separate.</span></button>
+        <button aria-pressed="true" data-shot="tablet" data-alt="Tablet remote showing the title and playback state for each room"><b>Room by room</b><span>See the title, active app and playing or paused status when the TV shares them.</span></button>
+        <button aria-pressed="false" data-shot="apps" data-alt="Android launcher with groups of favorite apps"><b>Your shortcuts</b><span>Choose apps to open on your phone or tablet. HomePad doesn’t launch TV apps.</span></button>
         <button aria-pressed="false" data-shot="library" data-alt="A bookshelf with separate reader profiles and progress"><b>A shared bookshelf</b><span>Switch reader profiles without losing your place in the same book.</span></button>
         <button aria-pressed="false" data-shot="spread" data-alt="Two-page reading view with current chapter and remaining time"><b>Room to read</b><span>Jump to a chapter, check your progress or turn a tablet sideways for a two-page spread.</span></button>
       </div>
@@ -99,30 +99,49 @@
     <p class="label">Getting started</p>
     <h2>Make it yours.</h2>
     <ol>
-      <li><h3>Find a TV</h3>Connect your phone and TV to the same home Wi-Fi. Turn on your TV and tap <b>Find my TV</b>.</li>
-      <li><h3>Name the room</h3>Choose your device, give the room a name and start a video on the TV. Try pausing it from your phone.</li>
-      <li><h3>Pick favorites</h3>Tap <b>Choose apps</b> to put your favorite Android apps within reach. These shortcuts open on your phone or tablet.</li>
+      <li><h3>Find a TV</h3>HomePad starts empty. Turn on the TV, join the same trusted home Wi-Fi and tap <b>Find my TV</b>. Pick a device and name the room.</li>
+      <li><h3>Connect</h3>Approve pairing on Samsung Tizen or LG webOS. For Fire TV, follow the guide below. For UPnP, enable media rendering if needed.</li>
+      <li><h3>Try the remote</h3>Start a video on the TV and try pausing it from your phone. Tap <b>Find TVs</b> to add another. Select a room to <b>Rename</b> it or <b>Forget TV</b>.</li>
     </ol>
+    <details id="fire-tv">
+      <summary>Fire TV setup: enable ADB Debugging and approve access</summary>
+      <p><b>Only use a trusted network and device.</b> ADB gives an approved device broad command access to Fire TV, beyond remote buttons. Decline unexpected prompts.</p>
+      <p>Open <b>Settings → My Fire TV → Developer Options</b>. If the menu is hidden, go to <b>My Fire TV → About</b>, highlight the device name, press <b>Select</b> seven times and go back.</p>
+      <p>Turn on <b>ADB Debugging</b>. Choose the Fire TV in HomePad and start pairing. Approve <b>Allow USB debugging?</b> on the TV only for the request you just made. The prompt can say USB even over Wi-Fi. Remember approval only on a device you trust.</p>
+      <p>HomePad uses fast key presses where available and falls back to standard Android key events. When you no longer need the remote, disable ADB Debugging and revoke authorizations on Fire TV where available. Disabling debugging stops these controls. Forgetting the TV in HomePad doesn’t revoke access on Fire TV.</p>
+    </details>
+    <details id="reconnect">
+      <summary>What if a TV stops responding?</summary>
+      <p>For Samsung, LG and Fire TV, HomePad checks the connection when you open the app, select a TV or regain Wi-Fi while the app is open. If the TV is off or can’t be found, check power and Wi-Fi. Select that TV and tap <b>Reconnect</b> in the app or Remote widget.</p>
+      <p>On a small Remote widget, tap <b>More</b> for playback, volume, power and connection options. Tap <b>D-pad</b> to return or tap the room heading to open HomePad.</p>
+      <p>If the TV needs pairing or refused access, choose <b>Pair again</b> from either place and approve the request on the TV. HomePad keeps the old pairing until a new one succeeds.</p>
+    </details>
+    <details id="samsung-power">
+      <summary>Why does HomePad ask whether my Samsung screen is on?</summary>
+      <p>Some TVs answer over Wi-Fi in standby without reporting their power state. Tap <b>Power</b> and check the screen yourself. Choose <b>Screen is off · Turn on</b> or <b>Screen is on · Turn off</b>. To leave it on, choose <b>Already on · No power key</b>.</p>
+      <p>In network standby, HomePad sends one paired power press. Wait before tapping again: a second press could switch the TV back off. If the TV is offline, HomePad can try Wake-on-LAN with a known hardware address. Your TV and network must allow it.</p>
+    </details>
   </section>
   <section class="band" id="availability">
     <div>
-      <p class="label">HomePad <span id="version">0.2.1</span> · Android 9+</p>
+      <p class="label">HomePad <span id="version">0.3.0</span> · Android 9+</p>
       <h2>Install or update.</h2>
-      <a class="pill" href="HomePad.apk?v=4" download="HomePad.apk">Download HomePad <span aria-hidden="true">↓</span></a>
+      <a class="pill" href="HomePad.apk?v=5" download="HomePad.apk">Download HomePad <span aria-hidden="true">↓</span></a>
     </div>
     <div>
       <p>Open <b>HomePad.apk</b> in your browser’s downloads. If Android asks, allow this browser to install apps. Tap <b>Install</b> or <b>Update</b>, then <b>Open</b>.</p>
-      <p>Allow notifications for new versions. You can also tap <b>Check for updates</b> in HomePad. Update without uninstalling to keep your rooms and shortcuts.</p>
+      <p>Allow notifications or tap <b>Check for updates</b> in HomePad. Updating from 0.2.1? Install over the existing app to keep your TVs, shortcuts, books, bookmarks and widgets.</p>
     </div>
   </section>
   <section class="section" id="questions">
     <h2>Questions</h2>
-    <details><summary>What’s in the Android app today?</summary><p>Find compatible TVs on Wi-Fi, name rooms, control playback and volume, choose shortcuts and read local EPUBs. The Android app includes Remote and Library widgets. Power and live titles are still previews.</p></details>
+    <details><summary>Which TVs can I try?</summary><p>HomePad 0.3.0 adds pairing and remote buttons for Samsung Tizen, LG webOS and Fire TV. UPnP MediaRenderer devices can still offer play, pause, stop and volume. Those controls may not work in built-in streaming apps. HomePad has been tested only with simulated TVs, so no particular model or firmware is guaranteed to work.</p></details>
+    <details><summary>Can I open apps on the TV?</summary><p>No. <b>Choose apps</b> saves shortcuts to apps installed on your Android phone or tablet. These work even without a TV.</p></details>
     <details><summary>How do I add a widget?</summary><p>Press and hold an empty space on your Android home screen. Choose <b>Widgets</b>, then <b>HomePad</b>. Add <b>Remote</b> for room switching, playback and volume, or <b>Library</b> for reading. Drag the edges to resize.</p></details>
     <details><summary>How do I read a book?</summary><p>Tap <b>+ Add EPUB</b> on the Library widget or in HomePad’s <b>Open books</b> screen. Select a DRM-free EPUB from your device. Swipe up to read, tap a paragraph to save your place, and use <b>Next</b> to change sections. Your books stay on your device.</p></details>
     <details><summary>Do I need an app store or another app?</summary><p>No. Download the signed Android installer directly from this site. No account, computer or companion app is required. Your device’s security policy must allow installation from a browser.</p></details>
-    <details><summary>Which smart TVs can I use?</summary><p>HomePad is designed to work across brands. The first Android build looks for devices that offer UPnP MediaRenderer controls on your home Wi-Fi. These controls may not work inside every streaming app. Physical TV testing is still ahead.</p></details>
-    <details><summary>Why might I see an app instead of a show?</summary><p>Some streaming services share a title and playback position. Others only identify the app. An HDMI input may only report its name.</p></details>
+    <details><summary>Why might I see an app instead of a show?</summary><p>The TV may share a title, an active app or whether playback is paused. Some services share none of these. The artwork and timeline in the demo are examples, not a live TV feed.</p></details>
+    <details><summary>Where are my TV details stored?</summary><p>HomePad keeps Samsung, LG and Fire TV details, including the last local network address and pairing data, in private app storage, separate from UPnP renderer IDs. TV connections stay on your local Wi-Fi subnet.</p></details>
     <details><summary>Does the demo connect to my home?</summary><p>No. The rooms here are fictional. The demo runs in your browser, never looks for devices and resets when you reload.</p></details>
     <details><summary>How does HomePad check for updates?</summary><p>HomePad checks a small version file on this site when you open the app and periodically in the background. It doesn’t send your TV list, room names or shortcuts. Tap an update notice to return here and approve the new version.</p></details>
   </section>

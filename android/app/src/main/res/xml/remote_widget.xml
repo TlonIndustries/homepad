@@ -4,11 +4,11 @@
     android:initialLayout="@layout/remote_widget"
     android:previewLayout="@layout/remote_widget"
     android:minWidth="240dp"
-    android:minHeight="168dp"
+    android:minHeight="224dp"
     android:minResizeWidth="184dp"
     android:minResizeHeight="168dp"
     android:targetCellWidth="4"
-    android:targetCellHeight="3"
+    android:targetCellHeight="4"
     android:resizeMode="horizontal|vertical"
     android:updatePeriodMillis="0"
     android:widgetCategory="home_screen" />

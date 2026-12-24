@@ -1,8 +1,8 @@
 // In-memory sample rooms only. No Android bridge or home network is needed.
 const rooms = [
-  {name: 'Living room', title: 'Alpine Afterglow', app: 'YouTube', state: 'playing', volume: 32, position: 215, duration: 900},
+  {name: 'Atrium', title: 'Alpine Afterglow', app: 'YouTube', state: 'playing', volume: 32, position: 215, duration: 900},
   {name: 'Bedroom', title: 'The Crossing', app: 'Netflix', state: 'paused', volume: 16, position: 680, duration: 2520},
-  {name: 'Office', title: 'Into the Forest', app: 'YouTube', state: 'off', volume: 22, position: 0, duration: 640}
+  {name: 'Gallery', title: 'Into the Forest', app: 'YouTube', state: 'off', volume: 22, position: 0, duration: 640}
 ]
 const $ = id => document.getElementById(id)
 const film = $('walkthrough')

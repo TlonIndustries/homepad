@@ -8,18 +8,25 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.util.SizeF;
 import android.view.View;
 import android.widget.RemoteViews;
 
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 /** All instances follow the app's selected room. Rendering never touches the network. */
 public final class RemoteWidget extends AppWidgetProvider {
     private static final String NEXT = "app.homepad.NEXT_ROOM";
+    static final String PANEL = "app.homepad.REMOTE_PANEL";
+    static final String PAIR = "app.homepad.PAIR";
+    static final String POWER = "app.homepad.POWER";
+    static final String RECONNECT = "reconnect";
     private static final String SELECTED = "selected";
     private static final String GENERATION = "generation";
 
@@ -51,13 +58,29 @@ public final class RemoteWidget extends AppWidgetProvider {
         }
 
         PendingIntent button(Context c, Upnp.Command command) {
-            Intent intent = new Intent(c, RemotePress.class).setAction(command.name())
+            return button(c, command.name());
+        }
+
+        PendingIntent button(Context c, String action) {
+            Intent intent = new Intent(c, RemotePress.class).setAction(action)
                     .setData(key()).putExtra("room", id);
             return PendingIntent.getForegroundService(c, 0, intent, PendingIntent.FLAG_IMMUTABLE);
         }
 
+        PendingIntent dialog(Context c, String action) {
+            Intent intent = new Intent(c, MainActivity.class).setAction(action)
+                    .setData(key()).putExtra("room", id)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP
+                            | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+            return PendingIntent.getActivity(c, 0, intent, PendingIntent.FLAG_IMMUTABLE);
+        }
+
         PendingIntent next(Context c) {
-            Intent intent = new Intent(c, RemoteWidget.class).setAction(NEXT)
+            return broadcast(c, NEXT);
+        }
+
+        PendingIntent broadcast(Context c, String action) {
+            Intent intent = new Intent(c, RemoteWidget.class).setAction(action)
                     .setData(key()).putExtra("room", id);
             return PendingIntent.getBroadcast(c, 0, intent, PendingIntent.FLAG_IMMUTABLE);
         }
@@ -80,6 +103,14 @@ public final class RemoteWidget extends AppWidgetProvider {
     }
 
     @Override public void onReceive(Context c, Intent intent) {
+        if (PANEL.equals(intent.getAction())) {
+            Room room = Room.current(c);
+            if (room != null && room.matches(intent) && TvHub.vendor(room.id())) {
+                widget(c).edit().putBoolean(PANEL, !widget(c).getBoolean(PANEL, false)).apply();
+            }
+            redraw(c);
+            return;
+        }
         if (!NEXT.equals(intent.getAction())) {
             super.onReceive(c, intent);
             return;
@@ -101,7 +132,7 @@ public final class RemoteWidget extends AppWidgetProvider {
     }
 
     static void refresh(Context c, WifiRemote wifi, Upnp.Renderer tv) {
-        widget(c).edit().putString(GENERATION, UUID.randomUUID().toString()).apply();
+        widget(c).edit().putString(GENERATION, UUID.randomUUID().toString()).remove(PANEL).apply();
         RemotePress.selected(c, wifi, tv);
         redraw(c);
     }
@@ -121,15 +152,18 @@ public final class RemoteWidget extends AppWidgetProvider {
     }
 
     static RemoteViews views(Context c) {
-        RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.remote_widget);
-        PendingIntent open = open(c);
-        v.setOnClickPendingIntent(R.id.remote_open, open);
         Room room = Room.current(c);
-        boolean multiple = room != null && orderedRooms(c).size() > 1;
-        v.setTextViewText(R.id.remote_room, room == null ? "HomePad" : room.name());
-        v.setViewVisibility(R.id.remote_next, multiple ? View.VISIBLE : View.GONE);
-        v.setOnClickPendingIntent(R.id.remote_next, multiple ? room.next(c) : null);
-        v.setOnClickPendingIntent(R.id.remote_heading, open);
+        if (room != null && TvHub.vendor(room.id())) {
+            TvHub.Status status = TvHub.get(c).cached(room.id());
+            RemoteViews compact = vendorViews(c, room, status, Layout.COMPACT);
+            if (Build.VERSION.SDK_INT >= 31) {
+                return new RemoteViews(Map.of(new SizeF(184, 168), compact,
+                        new SizeF(184, 400), vendorViews(c, room, status, Layout.TALL),
+                        new SizeF(280, 300), vendorViews(c, room, status, Layout.WIDE)));
+            }
+            return compact;
+        }
+        RemoteViews v = heading(c, room, R.layout.remote_widget);
         RemotePress.Feedback feedback = RemotePress.feedback(room);
         v.setTextViewText(R.id.remote_status, room == null ? "Open to add a TV" : feedback.message());
         boolean playback = room != null && feedback.playback();
@@ -141,6 +175,78 @@ public final class RemoteWidget extends AppWidgetProvider {
         v.setOnClickPendingIntent(R.id.remote_stop, playback ? room.button(c, Upnp.Command.STOP) : null);
         v.setOnClickPendingIntent(R.id.remote_lower, volume ? room.button(c, Upnp.Command.LOWER) : null);
         v.setOnClickPendingIntent(R.id.remote_raise, volume ? room.button(c, Upnp.Command.RAISE) : null);
+        return v;
+    }
+
+    private static RemoteViews heading(Context c, Room room, int layout) {
+        RemoteViews v = new RemoteViews(c.getPackageName(), layout);
+        PendingIntent open = open(c);
+        v.setOnClickPendingIntent(R.id.remote_open, open);
+        boolean multiple = room != null && orderedRooms(c).size() > 1;
+        v.setTextViewText(R.id.remote_room, room == null ? "HomePad" : room.name());
+        v.setViewVisibility(R.id.remote_next, multiple ? View.VISIBLE : View.GONE);
+        v.setOnClickPendingIntent(R.id.remote_next, multiple ? room.next(c) : null);
+        v.setOnClickPendingIntent(R.id.remote_heading, open);
+        return v;
+    }
+
+    // A stale button must never turn into a toggle. Only known Samsung states allow a direct tap.
+    static String powerAction(Room room, TvHub.Status status) {
+        String state = status == null ? "" : status.state();
+        if ("samsung".equals(TvHub.kind(room.id())) && (status == null || status.powerChoice()
+                || !("on".equals(state) || "off".equals(state) || "asleep".equals(state)))) {
+            return POWER;
+        }
+        return "on".equals(state) ? "off" : "on";
+    }
+
+    enum Layout { COMPACT, TALL, WIDE }
+
+    static RemoteViews vendorViews(Context c, Room room, TvHub.Status status, Layout layout) {
+        boolean compact = layout == Layout.COMPACT;
+        boolean more = compact && widget(c).getBoolean(PANEL, false);
+        RemoteViews v = heading(c, room, layout == Layout.WIDE
+                ? R.layout.remote_widget_wide : R.layout.remote_widget_tv);
+        if (layout != Layout.WIDE) {
+            v.setViewVisibility(R.id.remote_open, compact ? View.GONE : View.VISIBLE);
+            v.setViewVisibility(R.id.remote_panel, compact ? View.VISIBLE : View.GONE);
+            v.setTextViewText(R.id.remote_panel, more ? "D-pad" : "More");
+            v.setContentDescription(R.id.remote_panel, more ? "Show navigation"
+                    : "Show playback, volume, power and connections");
+            v.setOnClickPendingIntent(R.id.remote_panel, compact ? room.broadcast(c, PANEL) : null);
+            v.setViewVisibility(R.id.remote_pad, more ? View.GONE : View.VISIBLE);
+            v.setViewVisibility(R.id.remote_media, compact && !more ? View.GONE : View.VISIBLE);
+        }
+        String title = RemotePress.vendorMessage(room, status);
+        v.setTextViewText(R.id.remote_status, title);
+        String detail = status == null ? "Reconnect to check TV status" : status.detail();
+        v.setViewVisibility(R.id.remote_detail, compact || detail == null || detail.isEmpty()
+                || detail.equals(title) ? View.GONE : View.VISIBLE);
+        v.setTextViewText(R.id.remote_detail, detail);
+        v.setOnClickPendingIntent(R.id.remote_up, room.button(c, "up"));
+        v.setOnClickPendingIntent(R.id.remote_down, room.button(c, "down"));
+        v.setOnClickPendingIntent(R.id.remote_left, room.button(c, "left"));
+        v.setOnClickPendingIntent(R.id.remote_right, room.button(c, "right"));
+        v.setOnClickPendingIntent(R.id.remote_ok, room.button(c, "ok"));
+        v.setOnClickPendingIntent(R.id.remote_back, room.button(c, "back"));
+        v.setOnClickPendingIntent(R.id.remote_home, room.button(c, "home"));
+        v.setOnClickPendingIntent(R.id.remote_menu, room.button(c, "menu"));
+        v.setOnClickPendingIntent(R.id.remote_input, room.button(c, "input"));
+        v.setOnClickPendingIntent(R.id.remote_play, room.button(c, "play"));
+        v.setOnClickPendingIntent(R.id.remote_pause, room.button(c, "pause"));
+        v.setOnClickPendingIntent(R.id.remote_lower, room.button(c, "voldn"));
+        v.setOnClickPendingIntent(R.id.remote_raise, room.button(c, "volup"));
+        v.setOnClickPendingIntent(R.id.remote_mute, room.button(c, "mute"));
+        v.setOnClickPendingIntent(R.id.remote_reconnect, room.button(c, RECONNECT));
+        v.setOnClickPendingIntent(R.id.remote_pair, room.dialog(c, PAIR));
+        String power = powerAction(room, status);
+        v.setTextViewText(R.id.remote_power, switch (power) {
+            case "on" -> "Turn on";
+            case "off" -> "Turn off";
+            default -> "Power…";
+        });
+        v.setOnClickPendingIntent(R.id.remote_power, POWER.equals(power)
+                ? room.dialog(c, POWER) : room.button(c, power));
         return v;
     }
 }
