@@ -1,0 +1,15 @@
+.DS_Store
+.venv/
+__pycache__/
+_archive/
+_logs/
+.env*
+local.properties
+config.json
+tokens.json
+*.apk
+*.aab
+*.keystore
+*.jks
+.gradle/
+build/

@@ -1,0 +1,48 @@
+"""Exercise the standalone HomePad preview with no network or Android device."""
+from pathlib import Path
+import sys
+from playwright.sync_api import sync_playwright, expect
+
+page = (Path(__file__).resolve().parents[1] / "docs" / "index.html").as_uri()
+with sync_playwright() as pw:
+    browser = pw.chromium.launch()
+    for width, height, scheme in [(1440, 920, "light"), (1024, 768, "dark"), (390, 844, "light"), (320, 684, "dark")]:
+        p = browser.new_page(viewport={"width": width, "height": height}, color_scheme=scheme,
+                             has_touch=True, reduced_motion="reduce")
+        errors = []
+        p.on("pageerror", lambda e: errors.append(str(e)))
+        p.context.set_offline(True)
+        p.on("request", lambda r: errors.append(r.url) if r.url.startswith(("http:", "https:")) else None)
+        p.goto(page)
+        p.evaluate("document.fonts.ready")
+        if len(sys.argv) > 1:
+            p.screenshot(path=Path(sys.argv[1]) / f"homepad-{width}.png")
+        assert p.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
+        assert p.evaluate("""Array.from(document.links).every(a =>
+            a.getAttribute('href').startsWith('#')
+                ? document.getElementById(a.hash.slice(1))
+                : a.href.startsWith('https://github.com/TlonIndustries/homepad')
+        )""")
+        expect(p.locator("#title")).to_have_text("Alpine Afterglow")
+        p.tap("#toggle")
+        expect(p.locator("#status")).to_have_text("Paused")
+        p.tap("#more")
+        p.locator("#seek").press("Home")
+        p.tap(".rooms button:nth-child(3)")
+        expect(p.locator("#seek")).to_be_disabled()
+        p.tap("#power")
+        p.tap("#toggle")
+        expect(p.locator("#status")).to_have_text("Playing")
+        p.tap(".rooms button:first-child")
+        expect(p.locator("#volume")).to_have_text("34")
+        expect(p.locator("#seek")).to_have_value("0")
+        expect(p.locator("#status")).to_have_text("Paused")
+        for choice in p.locator(".choices button").all():
+            choice.tap()
+            expect(choice).to_have_attribute("aria-pressed", "true")
+            p.locator("#shot").evaluate("img => img.decode()")
+            assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        assert not errors, errors
+        p.close()
+    browser.close()
+print("HomePad preview passed")

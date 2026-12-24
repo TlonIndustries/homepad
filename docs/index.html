@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Try HomePad, a preview of a room-by-room TV remote, app launcher and reader for Android phones and tablets.">
+  <meta name="theme-color" content="#fff7ee">
+  <title>HomePad — One remote for every room</title>
+  <link rel="canonical" href="https://tlonindustries.github.io/homepad/">
+  <meta property="og:title" content="HomePad — One remote for every room">
+  <meta property="og:description" content="Test the interactive Android remote preview with three sample rooms. No TV required.">
+  <meta property="og:image" content="https://tlonindustries.github.io/homepad/images/homepad.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="homepad.css">
+  <link rel="icon" href="images/homepad.svg">
+  <script defer src="homepad.js"></script>
+</head>
+<body id="top">
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="images/homepad.svg" width="36" height="36" alt="">HomePad</a>
+    <nav aria-label="Main"><a href="#inside">Features</a><a href="#setup">Setup</a><a href="#questions">FAQ</a><a class="pill" href="#demo">Try the demo</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <p class="label">Android · Product preview</p>
+      <h1>One remote.<br><em>Every room.</em></h1>
+      <p class="intro">See what’s playing in the living room. Pause the bedroom TV. Pick up your book. All from one phone or tablet.</p>
+      <a class="pill solid" href="#setup">How it works <span aria-hidden="true">↓</span></a>
+      <a class="text-link" href="#availability">Release plans</a>
+    </div>
+    <section id="demo" aria-label="Simulated TV remote">
+      <div class="device">
+        <div class="rooms" role="group" aria-label="Choose a sample room">
+          <button aria-pressed="true">Living room<small>Alpine Afterglow</small></button>
+          <button aria-pressed="false">Bedroom<small>The Crossing</small></button>
+          <button aria-pressed="false">Office<small>Off</small></button>
+        </div>
+        <div class="screen">
+          <span id="status">Playing</span>
+          <div aria-live="polite" aria-atomic="true"><h2 id="title">Alpine Afterglow</h2><span id="source">Living room · YouTube</span></div>
+          <div class="timeline">
+            <input type="range" id="seek" min="0" max="900" value="215" aria-label="Playback position">
+            <span id="time">3:35 / 15:00</span>
+          </div>
+        </div>
+        <div class="controls">
+          <button id="toggle" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14"/></svg></button>
+          <div class="rocker">
+            <button id="less" aria-label="Volume down">−</button>
+            <output id="volume" aria-label="Volume">32</output>
+            <button id="more" aria-label="Volume up">+</button>
+          </div>
+          <button id="power" aria-label="Turn off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9M7 5.5a8 8 0 1 0 10 0"/></svg></button>
+        </div>
+      </div>
+      <p class="hint">Try switching rooms. This demo uses sample TVs.</p>
+      <noscript>Enable JavaScript to use the demo.</noscript>
+    </section>
+  </div>
+
+  <section id="inside" class="section">
+    <p class="label">Inside HomePad</p>
+    <h2>From movie night to one more chapter.</h2>
+    <div class="tour">
+      <div class="choices" role="group" aria-label="Explore HomePad">
+        <button aria-pressed="true" data-shot="tablet" data-alt="Tablet remote showing the title and playback state for each room"><b>Room by room</b><span>See the title and artwork when the TV shares them. Otherwise, see the active app or input.</span></button>
+        <button aria-pressed="false" data-shot="apps" data-alt="Android launcher with groups of favorite apps"><b>Your shortcuts</b><span>Choose the apps you use on your phone and keep TV shortcuts separate.</span></button>
+        <button aria-pressed="false" data-shot="library" data-alt="A bookshelf with separate reader profiles and progress"><b>A shared bookshelf</b><span>Switch reader profiles without losing your place in the same book.</span></button>
+        <button aria-pressed="false" data-shot="spread" data-alt="Two-page reading view with current chapter and remaining time"><b>Room to read</b><span>Jump to a chapter, check your progress or turn a tablet sideways for a two-page spread.</span></button>
+      </div>
+      <figure>
+        <img id="shot" src="images/tablet.png" width="1024" height="768" alt="Tablet remote showing the title and playback state for each room" loading="lazy">
+        <figcaption>HomePad design preview · Sample rooms and books</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="setup">
+    <p class="label">Planned setup</p>
+    <h2>Make it yours.</h2>
+    <ol>
+      <li><h3>Find a TV</h3>Ask HomePad to find compatible TVs on your home Wi-Fi, or enter an address yourself.</li>
+      <li><h3>Pair on screen</h3>Pick your TV and approve the prompt on its screen. Give the room a name you’ll recognize.</li>
+      <li><h3>Pick favorites</h3>Choose the shortcuts you want on your pad and add a widget to your Android home screen.</li>
+    </ol>
+  </section>
+  <section class="band" id="availability">
+    <div><p class="label">In development</p><h2>When can I get HomePad?</h2></div>
+    <p>HomePad is in development for Android phones and tablets. Samsung and LG webOS TVs are our first targets. There’s no installer or release date yet. <a href="https://github.com/TlonIndustries/homepad#roadmap">Follow the roadmap on GitHub.</a></p>
+  </section>
+  <section class="section" id="questions">
+    <h2>Questions</h2>
+    <details><summary>Will it work with every TV?</summary><p>No. Your TV has to support a compatible network remote. Power, playback, volume and app launching vary by model and firmware.</p></details>
+    <details><summary>Why might I see an app instead of a show?</summary><p>Some streaming services share a title and playback position. Others only identify the app. An HDMI input may only report its name.</p></details>
+    <details><summary>Does the demo connect to my home?</summary><p>No. The rooms here are fictional. The demo runs in your browser, never looks for devices and resets when you reload.</p></details>
+    <details><summary>Will I need a computer?</summary><p>The plan is for the remote, launcher and local books to work on Android without a server. A shared home library will be optional.</p></details>
+  </section>
+</main>
+<footer class="wrap"><a class="brand" href="#top">HomePad ↑</a><span><a href="https://github.com/TlonIndustries/homepad">GitHub</a> · <a href="https://github.com/TlonIndustries/homepad/issues">Feedback</a></span></footer>
+</body>
+</html>
