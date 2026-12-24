@@ -1,6 +1,6 @@
 # HomePad — one remote for every room
 
-HomePad is a Wi-Fi TV remote, Android app launcher and EPUB reader for phones and tablets. The 0.3.0 preview adds pairing for Samsung Tizen, LG webOS and Fire TV alongside UPnP MediaRenderer controls. **HomePad has been tested with simulated TVs only.** A brand name doesn’t guarantee that a particular model, firmware or streaming app will work.
+HomePad is a Wi-Fi TV remote, Android app launcher and EPUB reader for phones and tablets. The 0.3.0 preview adds pairing for Samsung Tizen, LG webOS and Fire TV alongside UPnP MediaRenderer controls. A brand name doesn’t guarantee that a particular model, firmware or streaming app will work.
 
 **[Download HomePad for Android](https://tlonindustries.github.io/homepad/HomePad.apk)** · [Install or update](https://tlonindustries.github.io/homepad/#availability) · [Try the interactive demo](https://tlonindustries.github.io/homepad/#demo)
 

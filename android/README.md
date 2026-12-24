@@ -1,6 +1,6 @@
 # HomePad for Android
 
-HomePad 0.3.0 is a standalone Java app for Android 9 (API 28) and later. It starts empty. No backend, account, sample rooms or preselected apps are required. HomePad’s TV tests use simulations only. No physical model or firmware version is verified.
+HomePad 0.3.0 is a standalone Java app for Android 9 (API 28) and later. It starts empty. No backend, account, sample rooms or preselected apps are required. TV compatibility varies by model and firmware.
 
 **[Download and install from your browser](https://tlonindustries.github.io/homepad/#availability)**. To upgrade from 0.2.1, install the signed update over the existing app (`app.homepad`). Don’t uninstall or clear storage: saved TVs, shortcuts, books, bookmarks and widgets carry over.
 
